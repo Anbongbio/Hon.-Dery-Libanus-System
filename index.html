@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>Hon. Dery Libanus System | Lawra constituency</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1d3029;
+      --muted: #718078;
+      --line: #e5e9e4;
+      --paper: #fff;
+      --canvas: #f5f4ef;
+      --green: #245b45;
+      --green-dark: #194533;
+      --green-soft: #e9f2ec;
+      --amber: #8a5a16;
+      --amber-soft: #fff5df;
+      --danger: #a8433c;
+      --shadow: 0 12px 35px rgba(32, 54, 43, .06);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; color: var(--ink); background: var(--canvas); }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .topbar {
+      min-height: 72px; padding: 0 clamp(18px, 5vw, 72px); display: flex;
+      align-items: center; justify-content: space-between; gap: 20px; background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 750; letter-spacing: -.03em; }
+    .brand-mark {
+      width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px;
+      color: #fff; background: var(--green); font-size: 19px;
+    }
+    .brand small { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; font-weight: 500; letter-spacing: .01em; }
+    .nav { display: flex; align-items: center; gap: 5px; }
+    .nav button {
+      padding: 10px 13px; border: 0; border-radius: 8px; color: #66736b;
+      background: transparent; font-size: 12px; font-weight: 700;
+    }
+    .nav button:hover { color: var(--ink); background: #f1f3f0; }
+    .nav button.active { color: var(--green-dark); background: var(--green-soft); }
+    main { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 44px 0 64px; }
+    .page { display: none; }
+    .page.active { display: block; }
+    .hero { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; margin-bottom: 25px; }
+    .eyebrow { margin: 0 0 8px; color: var(--green); font-size: 11px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(29px, 4vw, 42px); letter-spacing: -.05em; line-height: 1.1; }
+    h2 { margin: 0; font-size: 16px; letter-spacing: -.025em; }
+    .subtitle { max-width: 640px; margin: 11px 0 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .profile-card {
+      display: flex; align-items: center; gap: 13px; max-width: 300px; padding: 11px;
+      border: 1px solid var(--line); border-radius: 12px; background: var(--paper); box-shadow: var(--shadow);
+    }
+    .profile-card img {
+      display: block; width: 76px; height: 92px; flex: 0 0 auto; border-radius: 8px;
+      object-fit: cover; object-position: center 24%;
+    }
+    .profile-name { display: block; color: var(--ink); font-size: 14px; font-weight: 750; }
+    .profile-role { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px;
+      padding: 0 15px; border: 1px solid transparent; border-radius: 8px; font-size: 12px; font-weight: 700;
+    }
+    .button.primary { color: #fff; background: var(--green); }
+    .button.primary:hover { background: var(--green-dark); }
+    .button.secondary { color: var(--ink); background: #fff; border-color: var(--line); }
+    .button.secondary:hover { border-color: #bcc9c0; }
+    .button:disabled { cursor: not-allowed; opacity: .55; }
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; margin-bottom: 17px; }
+    .metric, .card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); }
+    .metric { padding: 17px 19px; }
+    .metric-label { color: var(--muted); font-size: 11px; font-weight: 650; }
+    .metric-value { margin-top: 8px; font-size: 27px; font-weight: 750; letter-spacing: -.05em; }
+    .metric-note { margin-top: 3px; color: #929b95; font-size: 10px; }
+    .card { padding: 22px; }
+    .card + .card { margin-top: 16px; }
+    .card-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 15px; margin-bottom: 17px; }
+    .card-copy { margin: 5px 0 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .notice {
+      margin: 0 0 17px; padding: 13px 15px; border: 1px solid #efdfb9; border-radius: 9px;
+      color: #70531e; background: var(--amber-soft); font-size: 12px; line-height: 1.55;
+    }
+    .notice.success-notice { color: var(--green-dark); border-color: #d7e8dc; background: var(--green-soft); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .field { display: grid; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    label { color: #56645c; font-size: 11px; font-weight: 700; }
+    input, select, textarea {
+      width: 100%; min-height: 42px; padding: 10px 11px; border: 1px solid #dfe5df;
+      border-radius: 7px; outline: none; color: var(--ink); background: #fff; font-size: 13px;
+    }
+    input:focus, select:focus, textarea:focus { border-color: #729784; box-shadow: 0 0 0 3px rgba(36, 91, 69, .1); }
+    textarea { min-height: 210px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; line-height: 1.55; }
+    .help { margin: -2px 0 0; color: #89938c; font-size: 10px; line-height: 1.5; }
+    .form-footer { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 18px; }
+    .status { min-height: 18px; margin: 12px 0 0; color: var(--danger); font-size: 12px; line-height: 1.5; }
+    .status.success { color: var(--green); }
+    .progress-track { height: 8px; overflow: hidden; border-radius: 99px; background: #edf0ec; }
+    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: var(--green); transition: width .2s ease; }
+    .progress-copy { display: flex; justify-content: space-between; gap: 12px; margin: 8px 0 0; color: var(--muted); font-size: 11px; }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 16px 0 12px; }
+    .toolbar input { max-width: 350px; }
+    .count-label { color: var(--muted); font-size: 11px; white-space: nowrap; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th { padding: 10px; color: #8a958d; border-bottom: 1px solid var(--line); font-size: 10px; font-weight: 750; letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; }
+    td { padding: 11px 10px; border-bottom: 1px solid #edf0ec; color: #536159; font-size: 12px; }
+    td:first-child { color: var(--ink); font-weight: 650; }
+    .empty { padding: 25px 12px; color: #859087; text-align: center; font-size: 12px; line-height: 1.6; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+    .split .card + .card { margin-top: 0; }
+    .station-list { max-height: 420px; overflow: auto; }
+    .station-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid #edf0ec; }
+    .station-row:first-child { border-top: 0; }
+    .station-name { font-size: 11px; font-weight: 650; }
+    .badge { flex: 0 0 auto; padding: 5px 8px; border-radius: 99px; color: #52635a; background: #f1f3f0; font-size: 10px; font-weight: 700; }
+    .badge.full { color: #815719; background: #fff1d2; }
+    .toast { position: fixed; right: 20px; bottom: 20px; z-index: 3; max-width: calc(100vw - 40px); padding: 12px 15px; border-radius: 8px; color: #fff; background: #283d32; box-shadow: var(--shadow); font-size: 12px; }
+    .toast[hidden] { display: none; }
+    @media (max-width: 760px) {
+      main { padding-top: 32px; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .split { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 540px) {
+      .topbar { min-height: 64px; padding: 14px 15px; flex-wrap: wrap; justify-content: center; gap: 12px; }
+      .brand { flex-direction: column; gap: 8px; font-size: 14px; text-align: center; }
+      .nav { width: 100%; justify-content: center; }
+      .nav button { flex: 1; }
+      main { width: calc(100% - 28px); padding: 27px 0 42px; }
+      .hero { grid-template-columns: 1fr; align-items: start; gap: 15px; text-align: center; }
+      .profile-card { margin: 0 auto; flex-direction: column; text-align: center; }
+      .metrics { gap: 8px; }
+      .metric { padding: 13px; }
+      .metric-value { font-size: 23px; }
+      .card { padding: 16px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .form-footer { align-items: stretch; flex-direction: column; }
+      .form-footer .button { width: 100%; }
+      .toolbar { align-items: stretch; flex-direction: column; }
+      .toolbar input { max-width: none; }
+    }
+  </style>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="supabase-config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">D</div>
+      <div>Hon. Dery Libanus System<small>Lawra constituency · Poultry support registration</small></div>
+    </div>
+    <nav class="nav" aria-label="Main navigation">
+      <button class="active" type="button" data-page="register">Register</button>
+      <button type="button" data-page="admin">Admin sign-in</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page active" id="page-register">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">Lawra constituency · Poultry support</p>
+          <h1>Register for 5 birds</h1>
+          <p class="subtitle">All 80 eligible members across the 9 polling stations can register. Batch 1 gives 5 birds to only the first 40 registrants, while ensuring at least 3 recipients from every polling station. Later registrations are balanced between batches 2 and 3; 5 birds per person are planned if future stock is secured.</p>
+        </div>
+        <aside class="profile-card" aria-label="System coordinator">
+          <img src="assets/dery-libanus.jpeg" alt="Portrait of Hon. Dery Libanus">
+          <div>
+            <span class="profile-name">Hon. Dery Libanus</span>
+            <span class="profile-role">Deputy Treasurer<br>Lawra Constituency</span>
+          </div>
+        </aside>
+      </div>
+      <div class="metrics" aria-label="Allocation summary">
+        <article class="metric"><div class="metric-label">Registered members</div><div class="metric-value" id="registered-count">0</div><div class="metric-note">Of 80 eligible members</div></article>
+        <article class="metric"><div class="metric-label">Batch 1 places left</div><div class="metric-value" id="batch1-places-left">40</div><div class="metric-note">Minimum 3 recipients at each station</div></article>
+        <article class="metric"><div class="metric-label">Batch 1 bird supply</div><div class="metric-value">200</div><div class="metric-note">5 birds for each of 40 recipients</div></article>
+        <article class="metric"><div class="metric-label">Batches 2 and 3</div><div class="metric-value" id="future-batch-count">0</div><div class="metric-note">Planned for future stock</div></article>
+      </div>
+      <article class="card">
+        <div class="card-heading">
+        <div><h2>Registration</h2><p class="card-copy">Select your polling station and position. Your station must match the one linked to your eligible phone number.</p></div>
+        </div>
+        <div class="notice" id="backend-notice" role="status">Connecting to the secure registration service…</div>
+        <div class="progress-track" aria-label="Eligible members registered"><div class="progress-fill" id="registration-progress"></div></div>
+        <div class="progress-copy"><span id="registration-progress-label">0 of 80 eligible members registered</span><span>One registration per member</span></div>
+        <form id="registration-form">
+          <div class="form-grid" style="margin-top:20px">
+            <div class="field">
+              <label for="member-name">Full name</label>
+              <input id="member-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+            </div>
+            <div class="field">
+              <label for="member-station">Polling station</label>
+              <select id="member-station" name="station" required>
+                <option value="">Select your polling station</option>
+              </select>
+              <p class="help">Choose the station linked to your eligible phone number.</p>
+            </div>
+            <div class="field">
+              <label for="member-position">Position</label>
+              <select id="member-position" name="position" required>
+                <option value="">Select your position</option>
+              </select>
+              <p class="help">Each position can be registered once per polling station.</p>
+            </div>
+            <div class="field">
+              <label for="member-phone">Phone number</label>
+              <input id="member-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="e.g. 024 123 4567" required>
+              <p class="help">Your phone number must be on the coordinator's eligible list.</p>
+            </div>
+          </div>
+          <div class="form-footer">
+            <span class="help">Batch 1 is limited to 40 recipients and guarantees at least 3 recipients from each of the 9 polling stations.</span>
+            <button class="button primary" id="register-button" type="submit" disabled>Submit registration</button>
+          </div>
+          <p class="status" id="registration-status" role="status" aria-live="polite"></p>
+        </form>
+      </article>
+    </section>
+
+    <section class="page" id="page-admin">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">Administration</p>
+          <h1>Admin sign-in</h1>
+          <p class="subtitle">The registration report and member phone list are available only to an authorized administrator.</p>
+        </div>
+      </div>
+      <div class="notice" id="admin-message" role="status" hidden></div>
+      <article class="card" id="admin-login">
+        <div class="card-heading">
+          <div><h2>Administrator access</h2><p class="card-copy">Sign in with the administrator account created in Supabase.</p></div>
+        </div>
+        <form id="admin-login-form">
+          <div class="form-grid">
+            <div class="field">
+              <label for="admin-email">Email address</label>
+              <input id="admin-email" type="email" autocomplete="username" required>
+            </div>
+            <div class="field">
+              <label for="admin-password">Password</label>
+              <input id="admin-password" type="password" autocomplete="current-password" required>
+            </div>
+          </div>
+          <div class="form-footer">
+            <p class="status" id="admin-login-status" role="status" aria-live="polite"></p>
+            <button class="button primary" id="admin-login-button" type="submit" disabled>Sign in</button>
+          </div>
+        </form>
+      </article>
+
+      <div id="admin-content" hidden>
+        <div class="hero">
+          <div><p class="eyebrow">Protected admin area</p><h1>Registration report</h1></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="button primary" id="registration-toggle" type="button">Open registrations</button>
+            <button class="button secondary" id="export-button" type="button">Download CSV report</button>
+            <button class="button secondary" id="admin-logout" type="button">Sign out</button>
+          </div>
+        </div>
+        <div class="metrics" aria-label="Registration report summary">
+          <article class="metric"><div class="metric-label">All registrations</div><div class="metric-value" id="admin-registered">0</div><div class="metric-note">Maximum 80 eligible members</div></article>
+          <article class="metric"><div class="metric-label">Batch 1</div><div class="metric-value" id="admin-batch1">0</div><div class="metric-note">Current 200-bird supply</div></article>
+          <article class="metric"><div class="metric-label">Batch 2</div><div class="metric-value" id="admin-batch2">0</div><div class="metric-note">Future stock planned</div></article>
+          <article class="metric"><div class="metric-label">Batch 3</div><div class="metric-value" id="admin-batch3">0</div><div class="metric-note">Future stock planned</div></article>
+        </div>
+        <article class="card">
+          <div class="card-heading"><div><h2>Bird requirements</h2><p class="card-copy" id="allocation-summary">Batch counts and bird requirements will appear here.</p></div></div>
+          <div class="metrics" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:0">
+            <article class="metric"><div class="metric-label">Batch 1 birds from current stock</div><div class="metric-value" id="admin-birds-current">0</div><div class="metric-note">Maximum 200 birds</div></article>
+            <article class="metric"><div class="metric-label">Batches 2 and 3 planned birds</div><div class="metric-value" id="admin-birds-future">0</div><div class="metric-note">5 birds per person, subject to future stock</div></article>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-heading"><div><h2>Registered members</h2><p class="card-copy">Registration order, selected position, assigned batch, and polling station.</p></div></div>
+          <div class="toolbar">
+            <input id="report-search" type="search" aria-label="Search registrations" placeholder="Search name, phone, station or batch">
+            <span class="count-label" id="report-count">0 registrations</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>No.</th><th>Member</th><th>Phone</th><th>Polling station</th><th>Position</th><th>Batch</th><th>Birds allocated / planned</th><th>Registered</th></tr></thead>
+              <tbody id="registration-rows"></tbody>
+            </table>
+            <div class="empty" id="report-empty">No registrations yet.</div>
+          </div>
+        </article>
+        <div class="split">
+          <article class="card">
+            <div class="card-heading"><div><h2>Station allocation</h2><p class="card-copy">Batch 1 has 40 recipients and each polling station must have at least 3.</p></div></div>
+            <div class="station-list" id="station-report"></div>
+          </article>
+          <article class="card">
+            <div class="card-heading"><div><h2>Polling station names</h2><p class="card-copy">Replace the 9 placeholders, one unique name per line.</p></div></div>
+            <label for="station-names">Station names</label>
+            <textarea id="station-names" spellcheck="false" aria-describedby="station-name-help"></textarea>
+            <p class="help" id="station-name-help">Existing registrations remain attached to their station number.</p>
+            <div class="form-footer"><p class="status" id="station-name-status" role="status" aria-live="polite"></p><button class="button secondary" id="save-stations" type="button">Save station names</button></div>
+          </article>
+        </div>
+        <article class="card">
+          <div class="card-heading"><div><h2>Eligible phone numbers</h2><p class="card-copy">Every registration must match one of the approved member numbers.</p></div></div>
+          <div class="notice"><strong>Roster order matters:</strong> Replace the old list with the 80 phone numbers from the Eremon-East zone list. Registration stays closed until the full roster is saved.</div>
+          <label for="eligible-phones">One phone number per line, grouped by station</label>
+          <textarea id="eligible-phones" spellcheck="false" aria-describedby="eligible-phone-help"></textarea>
+          <p class="help" id="eligible-phone-help">Enter exactly 80 unique numbers in this station order: 9 Boo Primary, 9 Domwine Market, 9 Lyssah, 9 Tolonbole, 10 Koh-Guori, 9 Domwine Primary, 9 Boo-Naayir, 9 Domwine JHS, and 9 Baazing. Number formatting is ignored.</p>
+          <div class="form-footer"><p class="status" id="eligible-phone-status" role="status" aria-live="polite"></p><button class="button secondary" id="save-eligible-phones" type="button">Save eligible numbers</button></div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
